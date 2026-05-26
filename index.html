@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XJ — Building engineers, ages 6 to 18. Evidence-based methods.</title>
-<meta name="description" content="STEM teacher. Project-based and game-based learning. Scratch, VEX IQ, LEGO WRO, VEX V5 (C++), Python. Singapore-based.">
+<meta name="description" content="STEM teacher. Project-based and game-based learning. Scratch, VEX GO, VEX IQ, WRO, VEX V5 (C++), Python. Singapore-based.">
 <meta name="theme-color" content="#0A0A0A">
 
 <meta property="og:title" content="XJ — Building engineers, ages 6 to 18. Evidence-based methods.">
@@ -273,7 +273,7 @@ section { padding: 88px 0; }
 }
 .carousel-section .label { background: var(--yellow); color: var(--ink); }
 .carousel-section .h2 { color: var(--cream); }
-.carousel-section .h2 em { color: var(--ink); }
+.carousel-section .h2 em { color: var(--yellow); }
 .carousel-section .lead { color: rgba(250,247,242,0.7); }
 
 .scroller {
@@ -378,23 +378,40 @@ section { padding: 88px 0; }
   line-height: 1.55;
 }
 
-/* ====== PROOF ====== */
-.proof-list { list-style: none; }
-.proof-list li {
-  font-size: clamp(17px, 2vw, 21px);
-  font-weight: 700;
-  line-height: 1.4;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  gap: 18px;
+/* ====== PROOF — transparent two-column table ====== */
+.proof-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
 }
-.proof-list li::before {
-  content: "→";
-  color: var(--yellow);
-  font-weight: 900;
-  flex-shrink: 0;
-  -webkit-text-stroke: 1.5px var(--ink);
+.proof-table td {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.proof-table tr:last-child td { border-bottom: none; }
+.proof-table .pcat {
+  width: 30%;
+  padding-right: 32px;
+  font-size: clamp(13px, 1.2vw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.proof-table .pval {
+  font-size: clamp(15px, 1.5vw, 17px);
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.proof-table .pval strong { color: var(--ink); font-weight: 800; }
+@media (max-width: 720px) {
+  .proof-table td { padding: 16px 0; display: block; }
+  .proof-table .pcat { width: auto; padding: 0 0 4px; }
+  .proof-table tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .proof-table tr:last-child { border-bottom: none; }
+  .proof-table td { border-bottom: none; }
 }
 
 /* ====== FAQ — parent questions ====== */
@@ -437,7 +454,7 @@ section { padding: 88px 0; }
   text-align: center;
 }
 .cta-section .h2 { color: var(--ink); margin-left: auto; margin-right: auto; }
-.cta-section .h2 em { background: linear-gradient(180deg, transparent 60%, var(--ink) 60%, var(--ink) 92%, transparent 92%); color: var(--yellow); }
+.cta-section .h2 em { background: linear-gradient(180deg, transparent 60%, var(--cream) 60%, var(--cream) 92%, transparent 92%); color: var(--ink); padding: 0 4px; }
 .cta-section .lead { color: var(--ink); max-width: 620px; margin-left: auto; margin-right: auto; opacity: 0.85; }
 .cta-section .cta-row { justify-content: center; }
 .cta-section .btn-primary { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
@@ -466,40 +483,14 @@ footer a { color: var(--yellow); text-decoration: none; }
     <span class="hero-eyebrow">STEM · Robotics · Computer Science</span>
     <h1>Building <em>engineers</em>, ages 6 to 18.</h1>
     <p class="hero-sub">
-      No slides. No memorization. Mostly building, mostly failing, mostly figuring it out — from a child's first algorithm to a teenager's autonomous routine.
+      Trending toward zero slides, zero memorisation. Mostly building, mostly failing, mostly figuring it out — from a child's first algorithm to a teenager's autonomous routine.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:xj@networkingai.co">Email me →</a>
+      <a class="btn btn-primary" href="mailto:xingjie.tan@gmail.com">Email me →</a>
       <a class="btn btn-secondary" href="#work">See student work</a>
     </div>
   </div>
 </header>
-
-<!-- ============================================== -->
-<!-- STATS — fill in real numbers -->
-<!-- ============================================== -->
-<section class="stats" style="padding-top:48px;padding-bottom:48px;">
-  <div class="wrap">
-    <div class="stats-grid">
-      <div>
-        <div class="stat-num">[X]+</div>
-        <div class="stat-label">Years teaching STEM</div>
-      </div>
-      <div>
-        <div class="stat-num">[X]</div>
-        <div class="stat-label">Evidence-based STEM programs designed</div>
-      </div>
-      <div>
-        <div class="stat-num">[X]+</div>
-        <div class="stat-label">Students mentored to robotics competitions</div>
-      </div>
-      <div>
-        <div class="stat-num">6 – 18</div>
-        <div class="stat-label">Age range I cover</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================== -->
 <!-- WHAT STUDENTS GET — parent + teacher oriented -->
@@ -560,20 +551,20 @@ footer a { color: var(--yellow); text-decoration: none; }
 
       <div class="method">
         <span class="method-tag">01</span>
-        <div class="method-name">Hands-on building. Almost no slides.</div>
-        <div class="method-desc">Children don't learn engineering from slides. They learn from building. My classroom is mostly workbenches, robots, and laptops with code on them. Slides exist when they help the building &mdash; not the other way around.</div>
+        <div class="method-name">Hands-on building. Trending toward zero slides.</div>
+        <div class="method-desc">Children don't learn engineering from slides. They learn from building. My classroom is mostly workbenches, robots, and laptops with code on them. Slides exist when they help the building &mdash; not the other way around. By the end of every term, the slide count trends toward zero.</div>
       </div>
 
       <div class="method">
         <span class="method-tag">02</span>
-        <div class="method-name">Zero memorization.</div>
-        <div class="method-desc">Memorizing facts about engineering is not engineering. I don't test recall. I test whether your child can build something that works, debug it when it doesn't, and explain what they learned. That's the only test that matters.</div>
+        <div class="method-name">Trending toward zero memorisation.</div>
+        <div class="method-desc">Memorising facts about engineering is not engineering. I don't test recall. I test whether your child can build something that works, debug it when it doesn't, and explain what they learned. That's the only test that matters — and the closer we get to zero memorisation, the more the build itself becomes the proof.</div>
       </div>
 
       <div class="method">
         <span class="method-tag">03</span>
-        <div class="method-name">Learning by ramming the wall &mdash; 闯墙.</div>
-        <div class="method-desc">There's a Chinese phrase: 闯墙 &mdash; <em>to ram the wall</em>. Students learn by trying, hitting a wall, learning from the wall, and trying again. Every robot that doesn't move is a lesson. Every line of code that throws an error is a lesson. Failure isn't a problem in my classroom &mdash; it's the curriculum.</div>
+        <div class="method-name">Failure as curriculum &mdash; 吃一堑，长一智.</div>
+        <div class="method-desc">A Chinese saying: 吃一堑，长一智 &mdash; <em>each setback grows wisdom</em>. Students learn by trying, hitting a wall, learning from the wall, and trying again. Every robot that doesn't move is a lesson. Every line of code that throws an error is a lesson. Failure isn't a problem in my classroom &mdash; it's the curriculum.</div>
       </div>
 
       <div class="method">
@@ -648,18 +639,18 @@ footer a { color: var(--yellow); text-decoration: none; }
     <div class="stack-grid">
       <div class="stack-card">
         <span class="stack-age">Ages 6 – 9</span>
-        <div class="stack-platforms">Scratch + LEGO building</div>
-        <div class="stack-desc">First algorithms in Scratch. First robots out of LEGO. Loops, conditionals, sequence — vocabulary they'll use for the next ten years. Built around play, not lecture. Hardware-first.</div>
+        <div class="stack-platforms">Scratch + VEX GO</div>
+        <div class="stack-desc">First algorithms on VEX GO blocks. First robots from real motors and sensors. Loops, conditionals, sequence — vocabulary they'll use for the next ten years. Built around play, not lecture. Hardware-first.</div>
       </div>
       <div class="stack-card">
         <span class="stack-age">Ages 9 – 13</span>
-        <div class="stack-platforms">VEX IQ + LEGO WRO + Python</div>
-        <div class="stack-desc">VEX IQ enters here (officially grades 4–8). LEGO WRO Elementary &amp; Junior divisions. Scratch graduates into Python. The bridge from blocks to text — the year most students decide engineering is for them.</div>
+        <div class="stack-platforms">VEX IQ + WRO + Python</div>
+        <div class="stack-desc">VEX IQ enters here (officially grades 4–8). WRO Elementary &amp; Junior divisions. Block-based coding graduates into Python and early C++. The bridge from blocks to text — the year most students decide engineering is for them.</div>
       </div>
       <div class="stack-card">
         <span class="stack-age">Ages 12 – 18</span>
         <div class="stack-platforms">VEX V5 in C++ + Python</div>
-        <div class="stack-desc">VEX V5 covers middle school through high school (officially grades 6–12). LEGO WRO Senior division. Real C++ on a real microcontroller. Autonomous routines. Sensor fusion. The same skills used in university robotics labs.</div>
+        <div class="stack-desc">VEX V5 covers middle school through high school (officially grades 6–12). WRO Senior division. C++ on the VEX V5 brain. Autonomous routines. Sensor fusion. The same skills used in university robotics labs.</div>
       </div>
     </div>
   </div>
@@ -673,13 +664,28 @@ footer a { color: var(--yellow); text-decoration: none; }
     <span class="label">Proof</span>
     <h2 class="h2">Outcomes. <em>Not adjectives.</em></h2>
     <p class="lead">Specifics convert. Generic claims don't. Each bullet should name a measurable change — before and after — or a specific student moment that sticks.</p>
-    <ul class="proof-list">
-      <li>Built a four-axis student progression rubric — Build Works, Code Works, Self-Correct (inclusive of debugging), Challenges Completed — proposed to senior management at Futurum Academy Singapore and <strong>adopted school-wide</strong>. Per-student term reports anchored to teacher-intervention level.</li>
-      <li>Around 30 students weekly, ages 4–18, with a specialised focus on Grades 1–9. <strong>Over 30%</strong> enter VEX, World Robot Olympiad (WRO), or National Robotics Competition (NRC) Singapore competitions.</li>
-      <li>Students from my classes are part of Futurum Academy's programme that <strong>occupied 15 of 16 knockout-round spots</strong> at the Singapore VEX IQ Challenge Tournament 2025; also reached VEX IQ Nationals (Singapore).</li>
-      <li>Students from my classes are part of Futurum Academy teams that <strong>qualified for the VEX Robotics World Championship 2026</strong> (V5 division, St. Louis, Missouri). All competition results independently verifiable at <a href="https://www.robotevents.com" target="_blank" rel="noopener">robotevents.com</a>.</li>
-      <li>One unprompted moment: a student watched a VEX build on the workbench while I spoke briefly with a parent, then replicated it from memory in 20 minutes. That's the moment ownership shifts from teacher to student — and the moment a teacher's job is to step back, not step in.</li>
-    </ul>
+    <table class="proof-table">
+      <tr>
+        <td class="pcat">Rubric &amp; method</td>
+        <td class="pval">Built a four-axis student progression rubric — Build Works, Code Works, Self-Correct (inclusive of debugging), Challenges Completed — proposed to senior management at Futurum Academy Singapore and <strong>adopted school-wide</strong>. Per-student term reports anchored to teacher-intervention level.</td>
+      </tr>
+      <tr>
+        <td class="pcat">Reach &amp; scale</td>
+        <td class="pval">Around 30 students weekly, ages 4–18, with a specialised focus on Grades 1–9. <strong>Over 30%</strong> enter VEX, World Robot Olympiad (WRO), or National Robotics Competition (NRC) Singapore competitions.</td>
+      </tr>
+      <tr>
+        <td class="pcat">VEX IQ · 2025</td>
+        <td class="pval">Students from my classes are part of Futurum Academy's programme that <strong>occupied 15 of 16 knockout-round spots</strong> at the Singapore VEX IQ Challenge Tournament 2025; also reached VEX IQ Nationals (Singapore).</td>
+      </tr>
+      <tr>
+        <td class="pcat">VEX V5 · 2026</td>
+        <td class="pval">Students from my classes are part of Futurum Academy teams that <strong>qualified for the VEX Robotics World Championship 2026</strong> (V5 division, St. Louis, Missouri). All competition results independently verifiable at <a href="https://www.robotevents.com" target="_blank" rel="noopener">robotevents.com</a>.</td>
+      </tr>
+      <tr>
+        <td class="pcat">A teaching moment</td>
+        <td class="pval">One unprompted moment: while I spoke with a student's parent for 20 minutes, the student moved through <strong>80% of that day's lesson — build, code, test — entirely on their own</strong>. The parent saw it happen in real time: visible, tangible proof of their child's development and ability, first-hand.</td>
+      </tr>
+    </table>
   </div>
 </section>
 
@@ -700,7 +706,7 @@ footer a { color: var(--yellow); text-decoration: none; }
 
       <div class="faq-card">
         <div class="faq-q">Is this evidence-based, or just trendy?</div>
-        <div class="faq-a">The methods I use have decades of peer-reviewed research behind them — project-based learning, game-based learning, the engineering design process, computational thinking. Citations are noted in the "How I teach" section above for anyone who wants to look them up. The simpler answer: hands-on building works. Memorization doesn't. That's been true for as long as humans have been learning.</div>
+        <div class="faq-a">The methods I use have decades of peer-reviewed research behind them — project-based learning, game-based learning, the engineering design process, computational thinking. Citations are noted in the "How I teach" section above for anyone who wants to look them up. The simpler answer: hands-on building works. Memorisation, less so — our classroom trends away from it. That's been true for as long as humans have been learning.</div>
       </div>
 
       <div class="faq-card">
@@ -722,10 +728,10 @@ footer a { color: var(--yellow); text-decoration: none; }
 <!-- ============================================== -->
 <section class="cta-section">
   <div class="wrap">
-    <h2 class="h2">If your school wants <em>STEM parents brag about</em>, let's talk.</h2>
+    <h2 class="h2">If your school wants <em>STEM for parents to brag about</em>, let's talk.</h2>
     <p class="lead">No agency in the middle. Direct conversation. Quickest path from "we should hire someone" to "we hired the right person."</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:xj@networkingai.co">Email me →</a>
+      <a class="btn btn-primary" href="mailto:xingjie.tan@gmail.com">Email me →</a>
       <a class="btn btn-dark" href="cv.pdf">Download CV</a>
     </div>
   </div>
@@ -733,7 +739,7 @@ footer a { color: var(--yellow); text-decoration: none; }
 
 <footer>
   <div class="wrap">
-    XJ · <a href="mailto:xj@networkingai.co">xj@networkingai.co</a> · Singapore · Last updated 26 May 2026
+    XJ · <a href="mailto:xingjie.tan@gmail.com">xingjie.tan@gmail.com</a> · Singapore · Last updated 26 May 2026
   </div>
 </footer>
 
